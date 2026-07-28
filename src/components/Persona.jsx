@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { EffectCards } from 'swiper/modules'
 
@@ -11,6 +11,9 @@ import billBurrAvatar from '../assets/personas/bill-burr.jpg'
 import catholicGuiltAvatar from '../assets/personas/catholic-guilt.jpg'
 import motherInLawAvatar from '../assets/personas/mother-in-law.jpg'
 import maxxAvatar from '../assets/personas/retardmaxx.jpg'
+import stutzAvatar from '../assets/personas/phil-stutz.jpg'
+
+import stutzVoice from '../assets/voices/phil-stutz.mp3'
 
 const SLIDES = [
   {
@@ -53,6 +56,15 @@ const SLIDES = [
     description:
       "This coach has two settings: max and more. No pacing, no moderation, no thinking twice - every session is full-send chaos delivered with total confidence. Somehow you always end up doing more than you planned.",
   },
+  {
+    id: 6,
+    title: 'Phil Stutz',
+    avatar: stutzAvatar,
+    styleName: 'Blunt Compassion & Radical Action',
+    voice: stutzVoice,
+    description:
+      "This coach won't spend an hour on your childhood - he names the part of you that's sabotaging you and hands you something to do about it right now. Expect pain reframed as the doorway, excuses cut off mid-sentence, and a gravelly reminder that every rep counts even when it feels pointless.",
+  },
 ]
 
 function SpeakerIcon() {
@@ -65,8 +77,87 @@ function SpeakerIcon() {
   )
 }
 
+function StopIcon() {
+  return (
+    <svg className="persona-voice-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="6" y="6" width="12" height="12" rx="1.5" />
+    </svg>
+  )
+}
+
 function Persona() {
   const swiperRef = useRef(null)
+  const audioRef = useRef(null)
+  const loadedVoiceRef = useRef(null)
+  const [playingId, setPlayingId] = useState(null)
+
+  // One shared element for every card, so starting a sample always cuts off
+  // whichever one was already playing
+  function getAudio() {
+    if (!audioRef.current) {
+      audioRef.current = new Audio()
+      audioRef.current.addEventListener('ended', () => setPlayingId(null))
+    }
+    return audioRef.current
+  }
+
+  function stopVoice() {
+    const audio = audioRef.current
+    if (audio) {
+      audio.pause()
+      audio.currentTime = 0
+    }
+    setPlayingId(null)
+  }
+
+  function toggleVoice(slide) {
+    if (!slide.voice) return
+    if (playingId === slide.id) {
+      stopVoice()
+      return
+    }
+
+    const audio = getAudio()
+    audio.pause()
+    // Compare against what we assigned, not audio.src — the getter hands back
+    // an absolute URL that never matches the bundler's path
+    if (loadedVoiceRef.current !== slide.voice) {
+      audio.src = slide.voice
+      loadedVoiceRef.current = slide.voice
+    }
+    audio.currentTime = 0
+    setPlayingId(slide.id)
+    // Rejects if the browser blocks playback or the file won't decode
+    audio.play().catch(() => setPlayingId(null))
+  }
+
+  // Chrome won't hit-test into the cards effect's preserve-3d subtree, so a real
+  // click on the card never reaches the button - the slides are invisible to
+  // pointer events and the wrapper swallows the hit. Swiper still reports the tap
+  // on the container (and only when it wasn't a swipe), so resolve it by geometry.
+  // Browsers that hit-test correctly deliver the click to the button itself, and
+  // the composedPath check below leaves those alone.
+  function handleDeckTap(swiper, event) {
+    const button = swiper.el.querySelector('.swiper-slide-active .persona-voice')
+    if (!button || button.disabled) return
+    if (event.composedPath?.().includes(button)) return
+
+    // getBoundingClientRect on anything inside a slide reports garbage while the
+    // deck is settling, so build the hit box from the deck (a plain, untransformed
+    // element) plus the button's layout offsets. The front card sits flush with
+    // the deck box, so the two line up.
+    const deck = swiper.el.getBoundingClientRect()
+    const left = deck.left + button.offsetLeft
+    const top = deck.top + button.offsetTop
+    const { clientX: x, clientY: y } = event
+    if (x < left || x > left + button.offsetWidth) return
+    if (y < top || y > top + button.offsetHeight) return
+
+    const slide = SLIDES.find((s) => s.id === Number(button.dataset.voiceId))
+    if (slide) toggleVoice(slide)
+  }
+
+  useEffect(() => () => audioRef.current?.pause(), [])
 
   return (
     <section className="persona">
@@ -82,6 +173,8 @@ function Persona() {
         grabCursor
         loop
         loopPreventsSliding={false}
+        onSlideChange={stopVoice}
+        onClick={handleDeckTap}
         onSwiper={(swiper) => {
           swiperRef.current = swiper
           // Slides can finish mounting after Swiper's first paint, losing the
@@ -96,10 +189,27 @@ function Persona() {
             <article className="persona-card-body">
               <img className="persona-avatar" src={slide.avatar} alt="" draggable="false" />
               <h2 className="persona-title">{slide.title}</h2>
-              <div className="persona-voice">
-                <SpeakerIcon />
-                <span>Listen to their voice sample</span>
-              </div>
+              <button
+                type="button"
+                className="persona-voice"
+                data-voice-id={slide.id}
+                disabled={!slide.voice}
+                aria-label={
+                  playingId === slide.id
+                    ? `Stop ${slide.title} voice sample`
+                    : `Play ${slide.title} voice sample`
+                }
+                onClick={() => toggleVoice(slide)}
+              >
+                {playingId === slide.id ? <StopIcon /> : <SpeakerIcon />}
+                <span>
+                  {!slide.voice
+                    ? 'Voice sample coming soon'
+                    : playingId === slide.id
+                      ? 'Playing - tap to stop'
+                      : 'Listen to their voice sample'}
+                </span>
+              </button>
               <div className="persona-section">
                 <h3>Communication Style</h3>
                 <p className="persona-style-name">{slide.styleName}</p>

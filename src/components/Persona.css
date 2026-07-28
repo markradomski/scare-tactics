@@ -11,7 +11,9 @@
 .persona-deck {
   width: min(300px, 78vw);
   aspect-ratio: 9 / 16;
-  max-height: 74svh;
+  /* Height is content-driven (min-content beats aspect-ratio); the cap only
+     needs to stay above the tallest card so nothing clips */
+  max-height: 92svh;
   overflow: visible;
 }
 
@@ -38,8 +40,8 @@
 }
 
 .persona-avatar {
-  width: 108px;
-  height: 108px;
+  width: 216px;
+  height: 216px;
   flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
@@ -51,7 +53,7 @@
 .persona-title {
   margin: 1.25rem 0 0;
   color: #17171c;
-  font-family: var(--heading);
+  font-family: var(--display);
   font-weight: 400;
   font-size: 1.625rem;
   letter-spacing: -0.25px;
@@ -63,8 +65,31 @@
   align-items: center;
   gap: 0.625rem;
   margin-top: 1.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid #e2e2e6;
+  border-radius: 999px;
+  background: #fafafa;
   color: #6f6f76;
+  font-family: inherit;
   font-size: 0.875rem;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.persona-voice:hover:not(:disabled) {
+  background: #f0f0f2;
+  border-color: #c2c2c7;
+}
+
+.persona-voice:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.persona-voice:disabled {
+  cursor: default;
+  opacity: 0.55;
 }
 
 .persona-voice-icon {
@@ -83,7 +108,7 @@
 .persona-section h3 {
   margin: 0;
   color: #17171c;
-  font-family: var(--heading);
+  font-family: var(--display);
   font-weight: 400;
   font-size: 1.25rem;
   letter-spacing: -0.1px;
@@ -122,6 +147,7 @@
   border: 1px solid var(--border);
   background: var(--bg);
   box-shadow: var(--shadow);
+  font-family: var(--sans);
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
@@ -157,7 +183,7 @@
 @media (min-width: 640px) {
   .persona-deck {
     width: 340px;
-    max-height: 640px;
+    max-height: 820px;
   }
 
   .persona-card {
@@ -169,8 +195,8 @@
   }
 
   .persona-avatar {
-    width: 124px;
-    height: 124px;
+    width: 248px;
+    height: 248px;
   }
 
   .persona-title {
