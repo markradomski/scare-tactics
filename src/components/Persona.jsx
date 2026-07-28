@@ -189,27 +189,25 @@ function Persona() {
             <article className="persona-card-body">
               <img className="persona-avatar" src={slide.avatar} alt="" draggable="false" />
               <h2 className="persona-title">{slide.title}</h2>
-              <button
-                type="button"
-                className="persona-voice"
-                data-voice-id={slide.id}
-                disabled={!slide.voice}
-                aria-label={
-                  playingId === slide.id
-                    ? `Stop ${slide.title} voice sample`
-                    : `Play ${slide.title} voice sample`
-                }
-                onClick={() => toggleVoice(slide)}
-              >
-                {playingId === slide.id ? <StopIcon /> : <SpeakerIcon />}
-                <span>
-                  {!slide.voice
-                    ? 'Voice sample coming soon'
-                    : playingId === slide.id
-                      ? 'Playing - tap to stop'
-                      : 'Listen to their voice sample'}
+              <div className="persona-voice-row">
+                <button
+                  type="button"
+                  className="persona-voice"
+                  data-voice-id={slide.id}
+                  disabled={!slide.voice}
+                  aria-label={
+                    playingId === slide.id
+                      ? `Stop ${slide.title} voice sample`
+                      : `Play ${slide.title} voice sample`
+                  }
+                  onClick={() => toggleVoice(slide)}
+                >
+                  {playingId === slide.id ? <StopIcon /> : <SpeakerIcon />}
+                </button>
+                <span className="persona-voice-label">
+                  {slide.voice ? 'Listen to their voice sample' : 'Voice sample coming soon'}
                 </span>
-              </button>
+              </div>
               <div className="persona-section">
                 <h3>Communication Style</h3>
                 <p className="persona-style-name">{slide.styleName}</p>

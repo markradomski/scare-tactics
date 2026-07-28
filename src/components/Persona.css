@@ -60,22 +60,30 @@
   line-height: 1.2;
 }
 
-.persona-voice {
+.persona-voice-row {
   display: flex;
   align-items: center;
   gap: 0.625rem;
   margin-top: 1.75rem;
-  padding: 0.5rem 0.875rem;
+}
+
+/* Only the icon toggles playback - the label beside it is plain text */
+.persona-voice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.375rem;
+  height: 2.375rem;
+  padding: 0;
   border: 1px solid #e2e2e6;
-  border-radius: 999px;
+  border-radius: 50%;
   background: #fafafa;
-  color: #6f6f76;
-  font-family: inherit;
-  font-size: 0.875rem;
   cursor: pointer;
   transition:
     background-color 0.15s ease,
-    border-color 0.15s ease;
+    border-color 0.15s ease,
+    transform 0.15s ease;
 }
 
 .persona-voice:hover:not(:disabled) {
@@ -84,12 +92,18 @@
 }
 
 .persona-voice:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: scale(0.94);
 }
 
 .persona-voice:disabled {
   cursor: default;
   opacity: 0.55;
+}
+
+.persona-voice-label {
+  color: #6f6f76;
+  font-size: 0.875rem;
+  text-align: left;
 }
 
 .persona-voice-icon {
