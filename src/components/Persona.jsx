@@ -12,6 +12,8 @@ import catholicGuiltAvatar from '../assets/personas/catholic-guilt.jpg'
 import motherInLawAvatar from '../assets/personas/mother-in-law.jpg'
 import maxxAvatar from '../assets/personas/retardmaxx.jpg'
 import stutzAvatar from '../assets/personas/phil-stutz.jpg'
+import tigerMomAvatar from '../assets/personas/tiger-mom.jpg'
+import tuckerAvatar from '../assets/personas/malcolm-tucker.jpg'
 
 import stutzVoice from '../assets/voices/phil-stutz.mp3'
 
@@ -64,6 +66,22 @@ const SLIDES = [
     voice: stutzVoice,
     description:
       "This coach won't spend an hour on your childhood - he names the part of you that's sabotaging you and hands you something to do about it right now. Expect pain reframed as the doorway, excuses cut off mid-sentence, and a gravelly reminder that every rep counts even when it feels pointless.",
+  },
+  {
+    id: 7,
+    title: 'Tiger Mom',
+    avatar: tigerMomAvatar,
+    styleName: 'Relentless Standards & Earned Approval',
+    description:
+      "This coach doesn't congratulate you on second place - she asks what went wrong. Your best effort is treated as the baseline, there's always someone else's child doing more, and talent is dismissed as the excuse people use for not practising. Approval exists, but you'll have to earn it twice.",
+  },
+  {
+    id: 8,
+    title: 'Malcolm Tucker',
+    avatar: tuckerAvatar,
+    styleName: 'Incandescent Rage & Impossible Deadlines',
+    description:
+      "This coach communicates entirely in ultimatums, delivered at volume, with profanity inventive enough that you'll almost admire it. Every task is already late, every excuse is treated as a career-ending admission, and the sheer terror of disappointing him will move you faster than any pep talk ever managed.",
   },
 ]
 
