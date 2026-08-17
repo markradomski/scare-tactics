@@ -6,7 +6,7 @@ import 'swiper/css'
 import 'swiper/css/effect-cards'
 import './Persona.css'
 
-import drillerAvatar from '../assets/personas/driller-instructor.jpg'
+import drillAvatar from '../assets/personas/drill-instructor.jpg'
 import billBurrAvatar from '../assets/personas/bill-burr.jpg'
 import catholicGuiltAvatar from '../assets/personas/catholic-guilt.jpg'
 import motherInLawAvatar from '../assets/personas/mother-in-law.jpg'
@@ -14,14 +14,15 @@ import maxxAvatar from '../assets/personas/retardmaxx.jpg'
 import stutzAvatar from '../assets/personas/phil-stutz.jpg'
 import tigerMomAvatar from '../assets/personas/tiger-mom.jpg'
 import tuckerAvatar from '../assets/personas/malcolm-tucker.jpg'
+import pennywiseAvatar from '../assets/personas/pennywise.jpg'
 
 import stutzVoice from '../assets/voices/phil-stutz.mp3'
 
 const SLIDES = [
   {
     id: 1,
-    title: 'Driller Instructor',
-    avatar: drillerAvatar,
+    title: 'Drill Instructor',
+    avatar: drillAvatar,
     styleName: 'Brutal Honesty & Zero-tolerance',
     description:
       "This coach doesn't negotiate, doesn't ask how you're feeling, doesn't care about your context. He will challenge you to push beyond comfort zones to achieve your goals - whether you like it or not.",
@@ -82,6 +83,14 @@ const SLIDES = [
     styleName: 'Incandescent Rage & Impossible Deadlines',
     description:
       "This coach communicates entirely in ultimatums, delivered at volume, with profanity inventive enough that you'll almost admire it. Every task is already late, every excuse is treated as a career-ending admission, and the sheer terror of disappointing him will move you faster than any pep talk ever managed.",
+  },
+  {
+    id: 9,
+    title: 'Pennywise',
+    avatar: pennywiseAvatar,
+    styleName: 'Gleeful Menace & Weaponised Fear',
+    description:
+      "This coach already knows exactly what frightens you - he's been paying attention. Expect a sing-song carnival voice, a grin that never quite reaches the eyes, and encouragement pitched somewhere between a party invitation and a threat. Skip a session and he'll remind you that everything floats down here, your excuses included.",
   },
 ]
 

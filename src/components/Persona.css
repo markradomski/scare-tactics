@@ -1,4 +1,21 @@
 .persona {
+  /* Mirrors the `persona` variable collection in Figma, mode: Light */
+  --persona-text-heading: #17171c;
+  --persona-text-body: #6f6f76;
+  --persona-text-accent: #2563eb;
+  --persona-action-nope: #fd5068;
+  --persona-action-like: #2ecc8f;
+  --persona-avatar-ring: #4e5153;
+  --persona-card-border: #e2e2e6;
+  --persona-surface-card: #fff;
+  --persona-surface-voice: #fafafa;
+  --persona-voice-hover-bg: #f0f0f2;
+  --persona-voice-hover-border: #c2c2c7;
+  /* Goal-setting textarea - defined in Figma, no markup uses it yet */
+  --persona-surface-textarea: #fafafa;
+  --persona-textarea-border: #afb1b6;
+  --persona-surface-message: #e8eeff;
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -6,6 +23,25 @@
   width: 100%;
   padding: 1.5rem 1.25rem 2rem;
   box-sizing: border-box;
+}
+
+/* Mode: Dark. Heading/body/border/surface track the palette in index.css;
+   the accent is lightened because #2563eb misses 4.5:1 on a dark card */
+@media (prefers-color-scheme: dark) {
+  .persona {
+    --persona-text-heading: #f3f4f6;
+    --persona-text-body: #9ca3af;
+    --persona-text-accent: #60a5fa;
+    --persona-avatar-ring: #3f4350;
+    --persona-card-border: #2e303a;
+    --persona-surface-card: #1f2028;
+    --persona-surface-voice: #2a2c35;
+    --persona-voice-hover-bg: #343642;
+    --persona-voice-hover-border: #454857;
+    --persona-surface-textarea: #2a2c35;
+    --persona-textarea-border: #454857;
+    --persona-surface-message: #1e2740;
+  }
 }
 
 .persona-deck {
@@ -22,8 +58,8 @@
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
-  background: #fff;
-  border: 1px solid #e2e2e6;
+  background: var(--persona-surface-card);
+  border: 1px solid var(--persona-card-border);
   box-shadow: var(--shadow);
 }
 
@@ -45,14 +81,14 @@
   flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #4e5153;
+  border: 2px solid var(--persona-avatar-ring);
   user-select: none;
   -webkit-user-select: none;
 }
 
 .persona-title {
   margin: 1.25rem 0 0;
-  color: #17171c;
+  color: var(--persona-text-heading);
   font-family: var(--display);
   font-weight: 400;
   font-size: 1.625rem;
@@ -76,9 +112,9 @@
   width: 2.375rem;
   height: 2.375rem;
   padding: 0;
-  border: 1px solid #e2e2e6;
+  border: 1px solid var(--persona-card-border);
   border-radius: 50%;
-  background: #fafafa;
+  background: var(--persona-surface-voice);
   cursor: pointer;
   transition:
     background-color 0.15s ease,
@@ -87,8 +123,8 @@
 }
 
 .persona-voice:hover:not(:disabled) {
-  background: #f0f0f2;
-  border-color: #c2c2c7;
+  background: var(--persona-voice-hover-bg);
+  border-color: var(--persona-voice-hover-border);
 }
 
 .persona-voice:active:not(:disabled) {
@@ -101,7 +137,7 @@
 }
 
 .persona-voice-label {
-  color: #6f6f76;
+  color: var(--persona-text-body);
   font-size: 0.875rem;
   text-align: left;
 }
@@ -109,7 +145,7 @@
 .persona-voice-icon {
   width: 1.375rem;
   height: 1.375rem;
-  color: #17171c;
+  color: var(--persona-text-heading);
   flex-shrink: 0;
 }
 
@@ -121,7 +157,7 @@
 
 .persona-section h3 {
   margin: 0;
-  color: #17171c;
+  color: var(--persona-text-heading);
   font-family: var(--display);
   font-weight: 400;
   font-size: 1.25rem;
@@ -131,7 +167,7 @@
 
 .persona-style-name {
   margin: 0.5rem 0 0;
-  color: #2563eb;
+  color: var(--persona-text-accent);
   font-weight: 600;
   font-size: 0.875rem;
   line-height: 1.4;
@@ -139,7 +175,7 @@
 
 .persona-description {
   margin: 0.75rem 0 0;
-  color: #6f6f76;
+  color: var(--persona-text-body);
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -179,7 +215,7 @@
 }
 
 .persona-action-nope {
-  color: #fd5068;
+  color: var(--persona-action-nope);
 }
 
 .persona-action-nope:hover {
@@ -187,7 +223,7 @@
 }
 
 .persona-action-like {
-  color: #2ecc8f;
+  color: var(--persona-action-like);
 }
 
 .persona-action-like:hover {
