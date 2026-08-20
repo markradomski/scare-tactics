@@ -44,12 +44,19 @@
   }
 }
 
-.persona-deck {
+.persona-deck-wrap {
+  position: relative;
   width: min(300px, 78vw);
-  aspect-ratio: 9 / 16;
+  /* Matches the 354×706 swipe-card in Figma, not the generic 9/16 phone ratio */
+  aspect-ratio: 354 / 706;
   /* Height is content-driven (min-content beats aspect-ratio); the cap only
      needs to stay above the tallest card so nothing clips */
   max-height: 92svh;
+}
+
+.persona-deck {
+  width: 100%;
+  height: 100%;
   overflow: visible;
 }
 
@@ -180,6 +187,40 @@
   line-height: 1.5;
 }
 
+/* Swipe stamps: mirrors the `stamp` component in Figma (swipe-left-nope /
+   swipe-right-like), faded in proportionally to drag distance and flashed at
+   full opacity when the action buttons are used instead */
+.persona-stamp {
+  position: absolute;
+  top: 9%;
+  padding: 0.35em 0.85em;
+  border: 4px solid;
+  border-radius: 12px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1;
+  pointer-events: none;
+  transition: opacity 0.12s ease-out;
+  z-index: 5;
+}
+
+.persona-stamp-nope {
+  right: 6%;
+  border-color: var(--persona-action-nope);
+  color: var(--persona-action-nope);
+  transform: rotate(14deg);
+}
+
+.persona-stamp-like {
+  left: 6%;
+  border-color: var(--persona-action-like);
+  color: var(--persona-action-like);
+  transform: rotate(-14deg);
+}
+
 .persona-actions {
   display: flex;
   align-items: center;
@@ -194,8 +235,10 @@
   height: 3.5rem;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--bg);
+  /* Uses the persona surface tokens (matches the Figma swipe-actions circles)
+     rather than the site's generic --bg/--border */
+  border: 1px solid var(--persona-card-border);
+  background: var(--persona-surface-voice);
   box-shadow: var(--shadow);
   font-family: var(--sans);
   font-size: 1.5rem;
@@ -231,7 +274,7 @@
 }
 
 @media (min-width: 640px) {
-  .persona-deck {
+  .persona-deck-wrap {
     width: 340px;
     max-height: 820px;
   }

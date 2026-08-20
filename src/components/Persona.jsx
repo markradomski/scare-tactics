@@ -116,7 +116,12 @@ function Persona() {
   const swiperRef = useRef(null)
   const audioRef = useRef(null)
   const loadedVoiceRef = useRef(null)
+  const dragStartXRef = useRef(null)
   const [playingId, setPlayingId] = useState(null)
+  // Live horizontal drag offset while the front card is being swiped, plus a
+  // one-shot direction when the nope/like buttons are clicked instead of dragged
+  const [dragX, setDragX] = useState(0)
+  const [flashDirection, setFlashDirection] = useState(null)
 
   // One shared element for every card, so starting a sample always cuts off
   // whichever one was already playing
@@ -186,8 +191,41 @@ function Persona() {
 
   useEffect(() => () => audioRef.current?.pause(), [])
 
+  // Track the front card's live horizontal drag so the NOPE/LIKE stamps can
+  // fade in as the user swipes, mirroring the swipe-left-nope / swipe-right-like
+  // Figma screens. Swiper normalizes touch and mouse events, so a single
+  // clientX read covers both.
+  function handleTouchStart(swiper, event) {
+    dragStartXRef.current = event.touches ? event.touches[0].clientX : event.clientX
+  }
+
+  function handleTouchMove(swiper, event) {
+    if (dragStartXRef.current == null) return
+    const clientX = event.touches ? event.touches[0].clientX : event.clientX
+    setDragX(clientX - dragStartXRef.current)
+  }
+
+  function handleTouchEnd() {
+    dragStartXRef.current = null
+    setDragX(0)
+  }
+
+  // The action buttons trigger the same stamp treatment as a drag, flashed at
+  // full opacity for the length of the slide transition
+  function triggerAction(direction) {
+    setFlashDirection(direction)
+    if (direction === 'nope') swiperRef.current?.slidePrev()
+    else swiperRef.current?.slideNext()
+    window.setTimeout(() => setFlashDirection(null), 260)
+  }
+
+  const dragProgress = Math.min(Math.abs(dragX) / 90, 1)
+  const nopeOpacity = flashDirection === 'nope' ? 1 : dragX < 0 ? dragProgress : 0
+  const likeOpacity = flashDirection === 'like' ? 1 : dragX > 0 ? dragProgress : 0
+
   return (
     <section className="persona">
+      <div className="persona-deck-wrap">
       <Swiper
         className="persona-deck"
         modules={[EffectCards]}
@@ -200,13 +238,23 @@ function Persona() {
         grabCursor
         loop
         loopPreventsSliding={false}
-        onSlideChange={stopVoice}
+        onSlideChange={() => {
+          stopVoice()
+          setDragX(0)
+        }}
         onClick={handleDeckTap}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
         onSwiper={(swiper) => {
           swiperRef.current = swiper
           // Slides can finish mounting after Swiper's first paint, losing the
-          // cards-effect transforms; repaint once React has committed
-          requestAnimationFrame(() => swiper.update())
+          // cards-effect transforms; repaint once React has committed. Re-read
+          // the instance off the DOM node rather than trusting this closure's
+          // `swiper` - StrictMode's double-invoke can leave it pointing at an
+          // instance that already got torn down by the time the frame fires.
+          const container = swiper.el
+          requestAnimationFrame(() => requestAnimationFrame(() => container.swiper?.update()))
         }}
       >
         {/* Slides rendered twice: Swiper's loop mode needs more slides than
@@ -245,12 +293,20 @@ function Persona() {
         ))}
       </Swiper>
 
+      <div className="persona-stamp persona-stamp-nope" style={{ opacity: nopeOpacity }} aria-hidden="true">
+        Nope
+      </div>
+      <div className="persona-stamp persona-stamp-like" style={{ opacity: likeOpacity }} aria-hidden="true">
+        Like
+      </div>
+      </div>
+
       <div className="persona-actions">
         <button
           type="button"
           className="persona-action persona-action-nope"
           aria-label="Previous card"
-          onClick={() => swiperRef.current?.slidePrev()}
+          onClick={() => triggerAction('nope')}
         >
           ✕
         </button>
@@ -258,7 +314,7 @@ function Persona() {
           type="button"
           className="persona-action persona-action-like"
           aria-label="Next card"
-          onClick={() => swiperRef.current?.slideNext()}
+          onClick={() => triggerAction('like')}
         >
           ♥
         </button>
